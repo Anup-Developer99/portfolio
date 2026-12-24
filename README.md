@@ -1,20 +1,29 @@
 # Cyberbiotics.in — Anup Developer
 
-A responsive personal developer portfolio for **Anup Yadav**, presented under the website brand **Cyberbiotics.in** and creator identity **Anup Developer**.
+A responsive, motion-led portfolio for **Anup Yadav**, published under the website brand **Cyberbiotics.in** and creator identity **Anup Developer**.
 
-## Features
-- Editorial dark-green visual direction with ivory typography and orange accents.
-- Responsive navigation and mobile layout.
-- Animated scroll reveals and reading progress indicator.
-- About, projects, robotics lab, technology stack and contact sections.
-- Links to selected GitHub projects.
+## Experience
+- Editorial forest-green, ivory and orange visual system.
+- Responsive desktop and mobile navigation.
+- Animated network canvas in the hero, with reduced-motion support.
+- Scroll progress indicator, reveal transitions and back-to-top control.
+- About, selected projects, robotics lab, engineering process and technology sections.
+- Live public GitHub repository showcase using the GitHub REST API.
+- Semantic landmarks, descriptive image alt text and responsive layouts.
 
 ## Run locally
-Open `index.html` in a browser. No build step or package installation is required.
+Open `index.html` in a modern browser. No package installation or build step is required.
 
 ## Publish with GitHub Pages
-In the repository, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. GitHub will provide the published URL when deployment completes.
+1. Open **Settings → Pages** in this repository.
+2. Select **Deploy from a branch**.
+3. Choose branch **main** and folder **/(root)**.
+4. Save and wait for GitHub Pages to finish deployment.
 
-Project photography currently uses remote Unsplash image URLs; replace these with original project photographs as they become available.
+## Customization notes
+- Replace the illustrative Unsplash images with original photographs of actual builds when available.
+- The live repository section loads public, non-fork, non-archived repositories from the GitHub account. It shows a fallback link if the API is unavailable.
+- The contact section currently links to GitHub; add a verified public email or social profile when ready.
+- A custom domain requires DNS configuration and adding a verified `CNAME` file after the domain is configured in GitHub Pages.
 
 © Cyberbiotics.in · Anup Developer
