@@ -54,8 +54,35 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<style id="cyberbiotics-upgrade">
+:root{--cyber-green:#00f59b;--cyber-gold:#d7b85a}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{cursor:none}a,button{cursor:none}
+#cyber-cursor{position:fixed;left:0;top:0;width:22px;height:22px;border:1.5px solid var(--cyber-gold);border-radius:50%;pointer-events:none;z-index:10001;transform:translate(-50%,-50%);box-shadow:0 0 13px #d7b85a88,inset 0 0 8px #00f59b55;transition:width .18s,height .18s,border-color .18s}
+#cyber-cursor:after{content:"";position:absolute;inset:6px;background:var(--cyber-green);border-radius:50%;box-shadow:0 0 12px var(--cyber-green)}
+#cyber-cursor.cursor-hover{width:42px;height:42px;border-color:var(--cyber-green)}
+#cyber-cursor.cursor-hover:after{inset:15px}
+#cyber-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at center,#103b2b 0%,#06150f 52%,#020806 100%);transition:opacity .8s ease,visibility .8s ease}
+#cyber-loader.done{opacity:0;visibility:hidden}.loader-inner{text-align:center;width:min(360px,80vw)}
+.loader-mark{width:86px;height:86px;margin:0 auto 20px;border:1px solid var(--cyber-gold);border-radius:25px;display:grid;place-items:center;color:var(--cyber-green);font:800 32px Arial;box-shadow:0 0 35px #00f59b55,0 0 20px #d7b85a44;animation:markPulse 1.5s ease-in-out infinite}
+.loader-name{font:800 24px Arial;letter-spacing:.12em;color:#f0f4e9}.loader-name span{color:var(--cyber-green)}
+.loader-sub{font:10px monospace;letter-spacing:.24em;color:var(--cyber-gold);margin-top:9px}
+.loader-track{height:3px;background:#ffffff20;margin-top:28px;overflow:hidden;border-radius:5px}.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyber-gold),var(--cyber-green));box-shadow:0 0 15px var(--cyber-green);animation:loadBar 1.55s ease forwards}
+.loader-status{font:10px monospace;color:#b7c8bc;margin-top:12px;letter-spacing:.1em}
+@keyframes loadBar{to{width:100%}}@keyframes markPulse{50%{transform:scale(1.07);box-shadow:0 0 48px #00f59b88,0 0 24px #d7b85a66}}
+.brand-mark{width:37px;height:37px;border:1px solid var(--cyber-gold);border-radius:11px;display:inline-grid;place-items:center;color:var(--cyber-green);font:800 15px Arial;box-shadow:0 0 14px #00f59b33;flex:none}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.photo-frame,.about-image,.lab-feature,.lab-small{background:linear-gradient(135deg,#123c2b,#071710)}
+.photo-frame{border-color:var(--cyber-gold);box-shadow:0 18px 65px #0008,0 0 25px #00f59b22}
+.photo-frame:after{content:"";position:absolute;inset:-9px;border:1px solid #00f59b44;pointer-events:none}
+section{scroll-margin-top:82px}
+@media(pointer:coarse){body,a,button{cursor:auto}#cyber-cursor{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}#cyber-loader{display:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div id="cyber-loader" aria-label="Loading Cyberbiotics"><div class="loader-inner"><div class="loader-mark">CB</div><div class="loader-name">CYBER<span>BIOTICS</span></div><div class="loader-sub">INNOVATE · BUILD · EXPLORE</div><div class="loader-track"><div class="loader-fill"></div></div><div class="loader-status">INITIALIZING DEVELOPER PORTFOLIO · 100%</div></div></div><div id="cyber-cursor" aria-hidden="true"></div>
 <div class="grain"></div><canvas id="network" aria-hidden="true"></canvas><div class="scroll-line" id="progress"></div>
 <header id="header">
 <a class="brand" href="#home"><span class="brand-mark" aria-label="Cyberbiotics logo">CB</span><span>CYBERBIOTICS<small>CYBERBIOTICS.IN</small></span></a>
@@ -72,10 +99,10 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 <div class="actions"><a class="btn primary" href="#projects">Explore my work <span>↗</span></a><a class="btn secondary" href="#about">Meet the developer</a></div>
 <div class="hero-meta"><span>01 / Software</span><span>02 / Robotics</span><span>03 / AI & vision</span></div><div class="availability"><i></i> OPEN TO LEARNING · BUILDING IN PUBLIC</div>
 </div>
-<div class="hero-visual reveal"><div class="photo-frame"><img src="assets/anup-cyberbiotics-banner.png" alt="Anup Yadav in a robotics and software development lab"></div><div class="photo-label">BUILD · TEST · ITERATE — 001</div><p class="visual-note">Anup Yadav · Software · Robotics · AI</p></div>
+<div class="hero-visual reveal"><div class="photo-frame"><img loading="eager" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Anup Yadav in a robotics and software development lab"></div><div class="photo-label">BUILD · TEST · ITERATE — 001</div><p class="visual-note">Anup Yadav · Software · Robotics · AI</p></div>
 </div>
 <section id="about"><div class="wrap about-grid">
-<div class="about-image reveal"><img src="assets/anup-robotics-workbench.png" alt="Anup Yadav in a robotics-themed developer hoodie"></div>
+<div class="about-image reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=85" alt="Anup Yadav in a robotics-themed developer hoodie"></div>
 <div class="about-copy reveal"><div class="eyebrow">01 / The developer</div><h3>Curiosity is the starting point. Building is the process.</h3><p>I'm Anup Yadav, a student developer with a deep interest in how technology works — from low-level systems and programming to intelligent machines. I enjoy learning by building, testing ideas, and improving them one iteration at a time.</p><p>My work spans practical software projects, computer vision experiments, connected-device concepts, and small robotics builds. This portfolio is a window into that ongoing journey.</p><div class="skill-tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Flutter</span><span class="tag">Computer Vision</span><span class="tag">Robotics</span><span class="tag">AI / ML</span></div></div>
 </div></section>
 <section class="projects" id="projects"><div class="wrap">
@@ -102,7 +129,7 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 <section id="robotics"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">03 / Experimental engineering</div><h2>The robotics lab.</h2></div><p>From electronics on a desk to autonomous movement — learning how software interacts with the physical world.</p></div>
 <div class="lab-grid">
-<div class="lab-feature reveal"><img src="assets/anup-robotics-workbench.png" alt="Robotics prototype"><div class="lab-caption"><div class="eyebrow">ACTIVE EXPLORATION</div><h3>Autonomous systems</h3><p>Small machines. Big engineering questions.</p></div></div>
+<div class="lab-feature reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1100&q=85" alt="Robotics prototype"><div class="lab-caption"><div class="eyebrow">ACTIVE EXPLORATION</div><h3>Autonomous systems</h3><p>Small machines. Big engineering questions.</p></div></div>
 <div class="lab-stack">
 <div class="lab-small reveal"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85" alt="Electronics and prototyping"><div class="lab-caption"><div class="eyebrow">HARDWARE</div><h3>Electronics & sensors</h3></div></div>
 <div class="lab-small reveal"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=85" alt="Futuristic digital visualization"><div class="lab-caption"><div class="eyebrow">INTELLIGENCE</div><h3>AI & computer vision</h3></div></div>
@@ -160,5 +187,11 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 // Load public GitHub repositories without a build step.
 (async()=>{const grid=document.getElementById('repo-grid'),status=document.getElementById('repo-status');try{const res=await fetch('https://api.github.com/users/Anup-Developer99/repos?sort=updated&per_page=30');if(!res.ok)throw new Error('GitHub API unavailable');const repos=await res.json();const visible=repos.filter(r=>!r.fork&&!r.archived).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,6);status.textContent='LIVE · '+visible.length+' PUBLIC REPOSITORIES';if(!visible.length){grid.innerHTML='<div class="repo-empty">No public repositories found yet.</div>';return}grid.innerHTML=visible.map((r)=>{const desc=(r.description||'A public software project by Anup Developer.').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));const name=r.name.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));return '<article class="repo-card"><div class="project-top"><span>'+((r.language||'OPEN SOURCE').toUpperCase())+'</span><span>★ '+r.stargazers_count+'</span></div><h3>'+name+'</h3><p>'+desc+'</p><div class="repo-meta"><span>⑂ '+r.forks_count+' forks</span><span>Updated '+new Date(r.updated_at).toLocaleDateString(undefined,{month:'short',year:'numeric'})+'</span></div><a href="'+r.html_url+'" target="_blank" rel="noreferrer">OPEN REPOSITORY ↗</a></article>'}).join('')}catch(e){status.textContent='GITHUB CONNECTION UNAVAILABLE';grid.innerHTML='<div class="repo-empty">Live repository data could not load. <a style="color:var(--orange)" href="https://github.com/Anup-Developer99?tab=repositories">Browse repositories on GitHub ↗</a></div>'}})();
+</script>
+<script id="cyberbiotics-motion">
+(()=>{const loader=document.getElementById('cyber-loader');const finish=()=>loader&&loader.classList.add('done');window.addEventListener('load',()=>setTimeout(finish,1650),{once:true});setTimeout(finish,3600);
+const cursor=document.getElementById('cyber-cursor');if(cursor&&matchMedia('(pointer:fine)').matches){let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});const tick=()=>{x+=(tx-x)*.23;y+=(ty-y)*.23;cursor.style.left=x+'px';cursor.style.top=y+'px';requestAnimationFrame(tick)};tick();document.querySelectorAll('a,button,.project,.tag').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('cursor-hover'));el.addEventListener('mouseleave',()=>cursor.classList.remove('cursor-hover'))})}
+const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
+})();
 </script>
 </body></html>
