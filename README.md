@@ -17,7 +17,8 @@ The site is a single-page portfolio with a dark forest-green visual system, warm
 - Scroll progress indicator, reveal-on-scroll transitions and back-to-top control.
 - Project cards with category filters: all, robotics, software, computer vision and open source.
 - Robotics lab gallery, developer introduction, working philosophy and technology overview.
-- Responsive image layouts using illustrative Unsplash photography.
+- Custom Cyberbiotics creator branding and generated robotics-lab portrait/banner image slots.
+- Responsive image layouts with original creator imagery alongside project photography.
 
 ### GitHub integration
 - Loads up to six recent public repositories from the GitHub account at runtime.
@@ -81,17 +82,30 @@ To use `cyberbiotics.in`, first configure the domain's DNS records with your dom
 
 ```text
 portfolio/
+├── assets/
+│   ├── anup-cyberbiotics-banner.jpg   # Generated wide hero image (add this file)
+│   └── anup-robotics-portrait.jpg    # Generated robotics-lab portrait (add this file)
 ├── index.html   # Complete site: markup, styles and browser-side JavaScript
 └── README.md    # Setup, features and deployment documentation
 ```
 
 ## Customization notes
 
-- Replace the illustrative Unsplash images with original photos of actual projects when available. They are visual placeholders, not photographs of Anup or verified project hardware.
+- The hero and developer sections reference two generated image assets in `assets/`. Add the supplied files using the exact names shown in the project structure; until then, those two image slots will be empty.
+- Project-card and supporting lab images still include illustrative stock photography. Replace them with real project photographs as the hardware and builds are documented.
 - The live repository panel needs an internet connection and uses the unauthenticated GitHub REST API, which has rate limits. If loading fails, use the all-repositories link on the page.
 - The contact section currently links to GitHub. No email address has been published because no verified public contact email was supplied.
 - The site uses Google Fonts when online and falls back to system fonts if they cannot load.
 - This project has no build step, package manager or required runtime dependencies.
+
+## Creator image assets
+
+The portfolio uses two custom AI-generated visuals based on the supplied reference photos:
+
+- `assets/anup-cyberbiotics-banner.jpg` — wide Cyberbiotics hero banner.
+- `assets/anup-robotics-portrait.jpg` — developer portrait in a robotics lab.
+
+Download the two generated images supplied in the project conversation, rename them exactly as above, and place them inside the repository's `assets` folder. Keep the image files in the repository so GitHub Pages can serve them. These are AI-generated interpretations, not original camera photographs.
 
 ## Technology
 
