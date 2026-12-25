@@ -83,8 +83,8 @@ To use `cyberbiotics.in`, first configure the domain's DNS records with your dom
 ```text
 portfolio/
 ├── assets/
-│   ├── anup-cyberbiotics-banner.jpg   # Generated wide hero image (add this file)
-│   └── anup-robotics-portrait.jpg    # Generated robotics-lab portrait (add this file)
+│   ├── anup-cyberbiotics-banner.png   # Generated wide hero image (add this file)
+│   └── anup-robotics-workbench.png    # Generated robotics-lab portrait (add this file)
 ├── index.html   # Complete site: markup, styles and browser-side JavaScript
 └── README.md    # Setup, features and deployment documentation
 ```
@@ -102,8 +102,8 @@ portfolio/
 
 The portfolio uses two custom AI-generated visuals based on the supplied reference photos:
 
-- `assets/anup-cyberbiotics-banner.jpg` — wide Cyberbiotics hero banner.
-- `assets/anup-robotics-portrait.jpg` — developer portrait in a robotics lab.
+- `assets/anup-cyberbiotics-banner.png` — wide Cyberbiotics hero banner.
+- `assets/anup-robotics-workbench.png` — developer portrait in a robotics lab.
 
 Download the two generated images supplied in the project conversation, rename them exactly as above, and place them inside the repository's `assets` folder. Keep the image files in the repository so GitHub Pages can serve them. These are AI-generated interpretations, not original camera photographs.
 
