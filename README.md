@@ -109,7 +109,7 @@ Download the two generated images supplied in the project conversation, rename t
 
 ## Technology
 
-HTML5 · CSS3 · Vanilla JavaScript · GitHub REST API · GitHub Pages
+HTML5 · CSS3 · Vanilla JavaScript · GitHub REST API · Cloudflare Pages
 
 ---
 
