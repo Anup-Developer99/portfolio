@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2119">
-<meta name="description" content="Cyberbiotics.in — Anup Developer. Software, robotics, AI and experimental engineering.">
+<meta name="description" content="The portfolio of Anup Yadav — Anup Developer. Explore software, robotics, AI and computer-vision experiments.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cyberbiotics.in — Anup Developer">
+<meta property="og:description" content="Software, robotics, AI and experimental engineering. Ideas into intelligence.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2119'/%3E%3Ctext x='12' y='45' font-size='40' font-family='Arial' font-weight='bold' fill='%23f28a2e'%3EC.%3C/text%3E%3C/svg%3E">
 <title>Cyberbiotics.in — Anup Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +35,23 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:none}.scroll-line{position:fixed;top:0;left:0;height:2px;background:var(--orange);z-index:50;width:0}
 @media(max-width:800px){header{height:68px}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:#0b2119;padding:22px 5vw;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu{display:block}.hero{grid-template-columns:1fr;padding-top:125px;gap:48px;min-height:auto}.hero h1{font-size:clamp(64px,15vw,100px)}.photo-frame img{height:340px}.hero-meta{gap:16px;flex-wrap:wrap}.about-grid,.lab-grid{grid-template-columns:1fr}.about-grid{gap:45px}.about-image img{height:330px}.project-grid{grid-template-columns:1fr}.repo-grid{grid-template-columns:repeat(2,1fr)}.approach-grid{grid-template-columns:repeat(2,1fr)}.stack-grid{grid-template-columns:repeat(2,1fr)}.section-head,.contact-row{align-items:flex-start;flex-direction:column}.section-head p{margin:0}.lab-feature{min-height:370px}.lab-small{min-height:220px}section{padding:78px 0}}
 @media(max-width:520px){.repo-grid{grid-template-columns:1fr}.approach-grid{grid-template-columns:1fr 1fr}.repo-toolbar{align-items:flex-start;gap:14px;flex-direction:column}}\n@media(max-width:420px){.wrap{width:88vw}.hero h1{font-size:59px}.photo-frame img{height:260px}.stack-grid{grid-template-columns:1fr 1fr}.stack-card{padding:16px}.hero-meta{font-size:9px}footer{flex-direction:column}}
+
+/* Portfolio refinement: accessibility, filtering and tactile states. */
+.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--orange);color:#14261d;padding:12px 16px;border-radius:6px;font-weight:700}
+.skip-link:focus{top:14px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.project-filters{display:flex;gap:9px;flex-wrap:wrap;margin:-14px 0 24px}
+.filter-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:100px;padding:10px 15px;font:10px var(--mono);letter-spacing:.04em;cursor:pointer;transition:.2s}
+.filter-btn:hover,.filter-btn.active{background:var(--lime);border-color:var(--lime);color:#14261d}
+.filter-btn span{margin-left:7px;opacity:.65}
+.project[hidden]{display:none}
+.project{animation:card-in .35s ease both}
+@keyframes card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.project img,.lab-feature img,.lab-small img,.about-image img{background:#17372a}
+.project-link:focus-visible,.btn:focus-visible{outline-color:var(--orange)}
+.repo-card{overflow-wrap:anywhere}
+@media(max-width:520px){.project-filters{gap:7px}.filter-btn{padding:9px 11px;font-size:9px}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -39,7 +62,8 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 <nav class="nav" id="nav"><a href="#about">The developer</a><a href="#projects">Projects</a><a href="#robotics">Robotics lab</a><a href="#repositories">GitHub</a><a href="#stack">Technology</a><a href="#contact">Contact</a></nav>
 <button class="menu" id="menu" aria-label="Toggle navigation">MENU</button>
 </header>
-<main>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main id="main-content">
 <div class="wrap hero" id="home">
 <div class="hero-copy">
 <div class="eyebrow">Independent developer portfolio · India</div>
@@ -56,11 +80,18 @@ footer{padding:25px 5vw;display:flex;justify-content:space-between;gap:20px;colo
 </div></section>
 <section class="projects" id="projects"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">02 / Selected work</div><h2>Projects with purpose.</h2></div><p>A growing collection of experiments and tools across software, automation, developer workflows and intelligent systems.</p></div>
+<div class="project-filters" role="group" aria-label="Filter projects">
+<button class="filter-btn active" data-filter="all" aria-pressed="true">All work <span>04</span></button>
+<button class="filter-btn" data-filter="robotics" aria-pressed="false">Robotics</button>
+<button class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+<button class="filter-btn" data-filter="vision" aria-pressed="false">Computer vision</button>
+<button class="filter-btn" data-filter="open-source" aria-pressed="false">Open source</button>
+</div>
 <div class="project-grid">
-<article class="project reveal"><img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1000&q=85" alt="Robotic arm in an engineering lab"><div class="project-body"><div class="project-top"><span>ROBOTICS / SYSTEMS</span><span>01</span></div><h3>Smartwatch Systems Research</h3><p>Exploring device hardware, connectivity and the possibilities of custom software on compact smart devices.</p><a class="project-link" href="https://github.com/Anup-Developer99" target="_blank" rel="noreferrer">Explore on GitHub ↗</a></div></article>
-<article class="project reveal"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85" alt="Code on a developer monitor"><div class="project-body"><div class="project-top"><span>SOFTWARE / CONNECTIVITY</span><span>02</span></div><h3>Repo Connect</h3><p>A cross-device connectivity concept focused on Android and Windows, with file transfer and device communication.</p><a class="project-link" href="https://github.com/Anup-Developer99/Repo-Connect" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
-<article class="project reveal"><img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1000&q=85" alt="Computer vision data visualization"><div class="project-body"><div class="project-top"><span>COMPUTER VISION</span><span>03</span></div><h3>Motion Capture Lab</h3><p>Real-time body tracking experiments using Python, OpenCV and MediaPipe, with a path toward 3D animation workflows.</p><a class="project-link" href="https://github.com/Anup-Developer99" target="_blank" rel="noreferrer">Explore experiments ↗</a></div></article>
-<article class="project reveal"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Electronics circuit board"><div class="project-body"><div class="project-top"><span>OPEN SOURCE / RESEARCH</span><span>04</span></div><h3>SkyDive Awesome</h3><p>A curated developer resource exploring computer-use agents, automation and emerging AI tooling.</p><a class="project-link" href="https://github.com/Anup-Developer99/SkyDive-Awesome" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
+<article class="project reveal" data-category="robotics"><img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&fit=crop&w=1000&q=85" alt="Robotic arm in an engineering lab"><div class="project-body"><div class="project-top"><span>ROBOTICS / SYSTEMS</span><span>01</span></div><h3>Smartwatch Systems Research</h3><p>Exploring device hardware, connectivity and the possibilities of custom software on compact smart devices.</p><a class="project-link" href="https://github.com/Anup-Developer99" target="_blank" rel="noreferrer">Explore on GitHub ↗</a></div></article>
+<article class="project reveal" data-category="software"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85" alt="Code on a developer monitor"><div class="project-body"><div class="project-top"><span>SOFTWARE / CONNECTIVITY</span><span>02</span></div><h3>Repo Connect</h3><p>A cross-device connectivity concept focused on Android and Windows, with file transfer and device communication.</p><a class="project-link" href="https://github.com/Anup-Developer99/Repo-Connect" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
+<article class="project reveal" data-category="vision"><img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1000&q=85" alt="Computer vision data visualization"><div class="project-body"><div class="project-top"><span>COMPUTER VISION</span><span>03</span></div><h3>Motion Capture Lab</h3><p>Real-time body tracking experiments using Python, OpenCV and MediaPipe, with a path toward 3D animation workflows.</p><a class="project-link" href="https://github.com/Anup-Developer99" target="_blank" rel="noreferrer">Explore experiments ↗</a></div></article>
+<article class="project reveal" data-category="open-source"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Electronics circuit board"><div class="project-body"><div class="project-top"><span>OPEN SOURCE / RESEARCH</span><span>04</span></div><h3>SkyDive Awesome</h3><p>A curated developer resource exploring computer-use agents, automation and emerging AI tooling.</p><a class="project-link" href="https://github.com/Anup-Developer99/SkyDive-Awesome" target="_blank" rel="noreferrer">View repository ↗</a></div></article>
 </div>
 </div></section>
 <section class="repositories" id="repositories"><div class="wrap">
@@ -108,6 +139,20 @@ function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){const p=pts
 const ro=new ResizeObserver(resize);ro.observe(c);resize();draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduce)draw()})
 })();
 
+// Accessible project-category filters.
+document.querySelectorAll('.filter-btn').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const filter=button.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(item=>{
+      const active=item===button;
+      item.classList.toggle('active',active);
+      item.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelectorAll('.project[data-category]').forEach(card=>{
+      card.hidden=filter!=='all'&&card.dataset.category!==filter;
+    });
+  });
+});
 menu.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
