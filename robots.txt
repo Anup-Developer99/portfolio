@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cyberbiotics.in/sitemap.xml
+Sitemap: https://cyberbiotics.pages.dev/sitemap.xml
