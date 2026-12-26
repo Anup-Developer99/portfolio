@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071711">
-<meta name="description" content="CYBERBIOTICS.IN — the portfolio of Anup Yadav, Anup Developer. Explore software development, robotics, artificial intelligence and computer vision experiments.">
+<meta name="description" content="Explore Anup Developer’s portfolio of software engineering, robotics, AI, computer vision and experimental projects. Discover builds, code and research.">
+<meta name="author" content="Anup Yadav">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://cyberbiotics.pages.dev/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/anup-portrait.webp">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="CYBERBIOTICS.IN">
 <meta property="og:url" content="https://cyberbiotics.pages.dev/">
 <meta property="og:title" content="CYBERBIOTICS.IN — Anup Developer">
@@ -21,10 +24,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CYBERBIOTICS.IN — Anup Developer, software, robotics and AI">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@C_Cyborg99">
 <meta name="twitter:title" content="CYBERBIOTICS.IN — Anup Developer">
 <meta name="twitter:description" content="Ideas into intelligence. Software · Robotics · AI · Computer Vision.">
 <meta name="twitter:image" content="https://cyberbiotics.pages.dev/assets/social-preview.jpg">
-<title>CYBERBIOTICS.IN — Anup Developer | Software · Robotics · AI</title>
+<title>Anup Developer | Software Engineering, Robotics & AI Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -292,8 +296,69 @@ header,header.scrolled{background:rgba(9,23,16,.91);backdrop-filter:blur(20px)}
  .reveal-cursor:after{font-size:6px}
 }
 
+
+/* 2026 visual refinement: controlled forest/cream/copper grading + readable contrast. */
+:root{
+ --bg:#081710;--bg2:#10291e;--panel:#173b2b;--panel2:#204a36;
+ --line:rgba(242,236,220,.22);--text:#f5f0e3;--muted:#c9d4c8;
+ --green:#8ed7ad;--green2:#c1e8cd;--gold:#e6a15b;
+}
+body{background:radial-gradient(ellipse at 78% 8%,rgba(54,111,77,.16),transparent 34%),var(--bg);color:var(--text)}
+header{background:rgba(7,22,15,.9);border-bottom-color:rgba(242,236,220,.12)}
+header.scrolled{background:rgba(7,22,15,.97)}
+.nav{color:#e1e9df}
+.header-cta{border-color:rgba(142,215,173,.65);color:var(--green)}
+.eyebrow,.project-meta,.course-card small,.stack-card small,.focus-item small{color:#a5e3ba}
+.hero:before{background:#65c78d;opacity:.1}
+.hero-desc{color:#d0dbd0}
+.hero-desc strong{color:#fff8e9}
+.btn-primary{background:linear-gradient(135deg,#a8e2b8,#6fbd91);color:#092016;box-shadow:0 9px 28px rgba(93,184,126,.2)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(93,184,126,.32)}
+.btn-outline{border-color:rgba(245,240,227,.38)}
+section{border-top-color:rgba(242,236,220,.16)}
+.about{background:linear-gradient(180deg,#102b1f 0%,#0a1d14 100%)}
+.projects{background:linear-gradient(180deg,#091a12,#0c2117)}
+.repositories{background:linear-gradient(180deg,#10271c,#0b1c14)}
+.stocks{background:linear-gradient(180deg,#0b1d14,#10271c)}
+.project,.repo-card,.course-card,.lab-text-card,.stack-card{
+ background:linear-gradient(145deg,rgba(31,72,51,.96),rgba(17,45,31,.98));
+ border-color:rgba(232,225,204,.25);
+ box-shadow:0 12px 34px rgba(0,0,0,.2);
+}
+.project:hover,.repo-card:hover,.stack-card:hover,.lab-text-card:hover{
+ border-color:rgba(142,215,173,.72);box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 0 1px rgba(142,215,173,.08)
+}
+.project p,.course-card p,.lab-text-card p,.stack-card span,.repo-card p{color:#d0dbd0}
+.project-link,.repo-card>a{color:#f0b77e}
+.project-link:hover{color:#c1e8cd}
+.project>img,.course-hero img{
+ border:7px solid #f0ead9;box-shadow:0 12px 30px rgba(0,0,0,.32),0 2px 0 rgba(255,255,255,.18) inset;
+}
+.project:before{background:radial-gradient(circle at 35% 30%,#fff7d9,#d9a65e 55%,#80552b)}
+.course-note,.focus-item{
+ background:linear-gradient(135deg,#f0ead9,#e6ddc6);color:#26372b;border-color:#d4c8a8;
+}
+.course-note strong,.focus-item b{color:#183324}
+.course-note{border-left-color:#bd7740}
+.focus-item small{color:#6b5639}
+.focus-item span{color:#435448}
+.tag{color:#e6efe5;background:rgba(255,255,255,.045);border-color:rgba(242,236,220,.25)}
+.step{border-top-color:rgba(142,215,173,.58);background:linear-gradient(180deg,rgba(37,83,57,.35),transparent)}
+.step p{color:#d0dbd0}
+.contact{background:linear-gradient(125deg,#e8a15e,#d68b4d 60%,#c87940);color:#17271d}
+.contact .eyebrow{color:#56351e}
+.contact p{color:#3c3428}
+.contact .btn-primary{background:#10291e;color:#d9eddf}
+.contact .btn-outline{border-color:#614326;color:#1d2b20}
+#to-top{background:#173b2b;color:#c1e8cd;border-color:rgba(242,236,220,.3)}
+::selection{background:#a8e2b8;color:#092016}
+a:focus-visible,button:focus-visible{outline-color:#f0b77e}
+@media(hover:hover) and (pointer:fine){
+ .project:hover,.repo-card:hover,.course-card:hover,.lab-text-card:hover,.stack-card:hover{transform:translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce){.project,.repo-card,.course-card,.lab-text-card,.stack-card{transition:none}}
 </style>
-</head>
+<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"WebSite","name":"CYBERBIOTICS.IN","url":"https://cyberbiotics.pages.dev/","description":"Portfolio of Anup Developer covering software engineering, robotics, artificial intelligence and computer vision.","inLanguage":"en-IN","publisher":{"@type":"Person","name":"Anup Yadav","url":"https://cyberbiotics.pages.dev/"}}\n</script>\n</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
