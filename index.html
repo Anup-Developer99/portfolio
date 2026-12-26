@@ -103,6 +103,26 @@ section .section-head>*{position:relative;z-index:1}
 .reveal{transition-delay:var(--reveal-delay,0ms)!important}
 @media(max-width:600px){section .section-head{padding-right:0}section .section-head:after{position:relative;display:inline-block;right:auto;top:auto;margin-top:16px}.hero-image{padding:8px}}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none!important}}
+
+/* Reusable multi-cursor content assembly: each section/card gets the same arrival choreography as the hero. */
+.reveal{position:relative;isolation:isolate}
+.reveal-swarm{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:visible}
+.reveal-cursor{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;color:var(--cursor-color);font:700 19px/1 Arial,sans-serif;text-shadow:0 2px 5px #0009;transform:translate(var(--sx),var(--sy)) rotate(-22deg) scale(.7);animation:revealCursorJoin .82s cubic-bezier(.16,.78,.22,1) var(--cursor-delay) both}
+.reveal-cursor:before{content:"➤"}
+.reveal-cursor:after{content:attr(data-name);position:absolute;left:12px;top:12px;padding:4px 7px;background:var(--cursor-color);color:#26352a;border:1px solid #ffffff70;border-radius:2px;box-shadow:2px 3px 0 #0002;font:700 8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+@keyframes revealCursorJoin{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(-22deg) scale(.7)}20%{opacity:1}75%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(5px,7px) scale(.9)}}
+/* More warm paper: alternating pinned note cards and cream editorial panels. */
+.repo-card:nth-child(3n+1),.stack-card:nth-child(3n+2),.course-card:nth-child(3n+1),.lab-text-card:nth-child(2){background:#eee8d7;color:#26372c;border-color:#d2c8ae;box-shadow:5px 7px 0 rgba(0,0,0,.16),0 12px 28px rgba(0,0,0,.12)}
+.repo-card:nth-child(3n+1) p,.stack-card:nth-child(3n+2) span,.course-card:nth-child(3n+1) p,.lab-text-card:nth-child(2) p{color:#53604f}
+.repo-card:nth-child(3n+1) h3,.stack-card:nth-child(3n+2) b,.course-card:nth-child(3n+1) h3,.lab-text-card:nth-child(2) h3{color:#26372c}
+.repo-card:nth-child(3n+1) .project-meta,.stack-card:nth-child(3n+2) small,.course-card:nth-child(3n+1) small,.lab-text-card:nth-child(2) .eyebrow{color:#95612f}
+.repo-card:nth-child(3n+1):before,.stack-card:nth-child(3n+2):before,.course-card:nth-child(3n+1):before,.lab-text-card:nth-child(2):before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#c89b4e 62%,#795a2b);box-shadow:0 2px 4px #0005;transform:translateX(-50%)}
+.repo-card,.stack-card,.course-card,.lab-text-card{position:relative}
+.course-note{background:#eee8d7;color:#344337;border:1px solid #d2c8ae;border-left:4px solid #d89a4c;box-shadow:5px 7px 0 rgba(0,0,0,.15)}
+.course-note strong{color:#7a5128}
+.about-copy .tag:nth-child(2n){background:#eee8d7;color:#344337;border-color:#d2c8ae}
+@media(prefers-reduced-motion:reduce){.reveal-cursor,.reveal-swarm{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -205,12 +225,40 @@ if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;document.querySelectorAll('.filter').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});document.querySelectorAll('.project[data-category]').forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
-/* Apply the same scroll-in motion to every major content group, not only selected cards. */
-const revealSelector='main .hero-desc,main .actions,main .hero-meta,main .focus-item,main .about-grid > *,main .section-head,main .filters,main .project,main .repo-grid,main .lab-text-card,main .steps > *,main .stack-card,main .stocks .course-card,main .contact-row > *';
-document.querySelectorAll(revealSelector).forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',((i%4)*85)+'ms')});
+/* Apply the intro's multi-cursor assembly language to every content reveal. */
+const revealSelector='main .hero-desc,main .actions,main .hero-meta,main .focus-item,main .about-grid > *,main .section-head,main .filters,main .project,main .repo-card,main .repo-grid,main .lab-text-card,main .steps > *,main .stack-card,main .stocks .course-card,main .course-hero > *,main .course-note,main .contact-row > *,main .tag';
+document.querySelectorAll(revealSelector).forEach((el,i)=>{
+  el.classList.add('reveal');
+  el.style.setProperty('--reveal-delay',((i%4)*75)+'ms');
+});
 const revealItems=document.querySelectorAll('main .reveal');
+const swarmPalette=['#e98b3d','#b8c98e','#d9b66a','#e8dfc7'];
+const swarmNames=['ANUP','IDEAS','BUILD','VISION'];
+function addRevealSwarm(el){
+  if(el.querySelector(':scope > .reveal-swarm'))return;
+  const swarm=document.createElement('span');swarm.className='reveal-swarm';swarm.setAttribute('aria-hidden','true');
+  for(let i=0;i<4;i++){
+    const cursor=document.createElement('i');cursor.className='reveal-cursor';cursor.dataset.name=swarmNames[i];
+    cursor.style.setProperty('--cursor-color',swarmPalette[i]);
+    cursor.style.setProperty('--sx',(i%2===0?-1:1)*(34+i*13)+'px');
+    cursor.style.setProperty('--sy',(i<2?-1:1)*(22+i*9)+'px');
+    cursor.style.setProperty('--cursor-delay',(i*75)+'ms');
+    swarm.appendChild(cursor);
+  }
+  el.appendChild(swarm);
+}
 let revealObserver;
-if('IntersectionObserver'in window){revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});revealItems.forEach(el=>revealObserver.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
+if('IntersectionObserver'in window){
+  revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;addRevealSwarm(el);
+      requestAnimationFrame(()=>el.classList.add('visible','assembling'));
+      setTimeout(()=>{const swarm=el.querySelector(':scope > .reveal-swarm');if(swarm)swarm.remove();el.classList.remove('assembling')},1500);
+      revealObserver.unobserve(el);
+    }
+  }),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+  revealItems.forEach(el=>revealObserver.observe(el));
+}else revealItems.forEach(el=>el.classList.add('visible'));
 })();
 (async()=>{
 const grid=document.getElementById('repo-grid'),status=document.getElementById('repo-status');
