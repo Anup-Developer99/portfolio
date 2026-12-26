@@ -279,6 +279,19 @@ header,header.scrolled{background:rgba(9,23,16,.91);backdrop-filter:blur(20px)}
 .content-line{display:revert}
 .project-meta,.repo-foot,.tags{display:flex}
 .project-link{display:inline-flex}
+
+/* Quieter cursor treatment: fewer, smaller pointers with restrained labels. */
+.swarm-cursor{font-size:15px; text-shadow:0 1px 3px #0008}
+.swarm-cursor:after{left:10px;top:10px;padding:3px 5px;font-size:7px;letter-spacing:.035em;box-shadow:0 1px 4px #0003}
+.reveal-cursor{font-size:13px;text-shadow:0 1px 3px #0008}
+.reveal-cursor:after{left:9px;top:9px;padding:2px 4px;font-size:6px;letter-spacing:.035em;box-shadow:1px 2px 3px #0002}
+@media(max-width:600px){
+ .swarm-cursor{font-size:13px}
+ .swarm-cursor:after{font-size:6px;padding:2px 4px}
+ .reveal-cursor{font-size:11px}
+ .reveal-cursor:after{font-size:6px}
+}
+
 </style>
 </head>
 <body>
@@ -371,7 +384,7 @@ if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const names=['IDEAS','DESIGN','SYSTEMS','ROBOTICS','CODE','MOTION','SCIENCE','BUILD','LOGIC','CREATE','RESEARCH','ENGINEER'];
   names.sort(()=>Math.random()-.5);
   const chars=[...assembly.querySelectorAll('.assembly-char')].filter((el,i)=>i%Math.max(1,Math.floor(charIndex/8))===0);
-  chars.slice(0,8).forEach((ch,i)=>{
+  chars.slice(0,4).forEach((ch,i)=>{
     const a=assembly.getBoundingClientRect(),b=ch.getBoundingClientRect(),p=assembly.parentElement.getBoundingClientRect();
     const cursor=document.createElement('span');cursor.className='swarm-cursor';cursor.textContent='➤';cursor.dataset.name=names[i];
     cursor.style.setProperty('--tx',(b.left-p.left+b.width*.45)+'px');cursor.style.setProperty('--ty',(b.top-p.top+b.height*.45)+'px');
@@ -417,7 +430,8 @@ function labelsFor(el){
 function addRevealSwarm(el){
   if(el.querySelector(':scope > .reveal-swarm'))return;
   const swarm=document.createElement('span');swarm.className='reveal-swarm';swarm.setAttribute('aria-hidden','true');
-  const labels=labelsFor(el), count=3;
+  if(!el.matches('.section-head,.project,.course-card,.lab-text-card'))return;
+  const labels=labelsFor(el), count=1;
   for(let i=0;i<count;i++){
     const cursor=document.createElement('i');cursor.className='reveal-cursor';cursor.dataset.name=labels[i%labels.length];
     cursor.style.setProperty('--cursor-color',cursorPalette[Math.floor(Math.random()*cursorPalette.length)]);
@@ -441,7 +455,7 @@ if('IntersectionObserver'in window){
     const el=entry.target;
     addRevealSwarm(el);
     requestAnimationFrame(()=>el.classList.add('visible','assembling'));
-    setTimeout(()=>{const swarm=el.querySelector(':scope > .reveal-swarm');if(swarm)swarm.remove();el.classList.remove('assembling')},1750);
+    setTimeout(()=>{const swarm=el.querySelector(':scope > .reveal-swarm');if(swarm)swarm.remove();el.classList.remove('assembling')},1450);
     observer.unobserve(el);
   }),{threshold:.08,rootMargin:'0px 0px -55px 0px'});
   revealItems.forEach(el=>observer.observe(el));
