@@ -208,6 +208,27 @@ section:nth-of-type(even) .section-head:after{background:#f4eedf}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
+
+
+/* Editorial paper-note composition: varied rotations, ruled texture and tactile layers. */
+.repo-card:nth-child(3n+1),.stack-card:nth-child(3n+2),.course-card:nth-child(3n+1),.lab-text-card:nth-child(2){
+ background-color:#f0ead9;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(109,119,91,.075) 28px);
+ border:1px solid #d7cbb0;border-radius:4px;
+ box-shadow:4px 6px 0 rgba(0,0,0,.15),0 15px 30px rgba(0,0,0,.16);
+}
+.repo-card:nth-child(3n+1){transform:rotate(-.65deg) translateY(3px)}
+.stack-card:nth-child(3n+2){transform:rotate(.7deg) translateY(2px)}
+.course-card:nth-child(3n+1){transform:rotate(-.45deg) translateY(2px)}
+.lab-text-card:nth-child(2){transform:rotate(.55deg)}
+.repo-card:nth-child(3n+1):hover,.stack-card:nth-child(3n+2):hover,.course-card:nth-child(3n+1):hover,.lab-text-card:nth-child(2):hover{transform:translateY(-5px) rotate(0deg)}
+.repo-card:nth-child(3n+1) p,.stack-card:nth-child(3n+2) span,.course-card:nth-child(3n+1) p,.lab-text-card:nth-child(2) p{color:#596354}
+.repo-card:nth-child(3n+1) h3,.stack-card:nth-child(3n+2) b,.course-card:nth-child(3n+1) h3,.lab-text-card:nth-child(2) h3{color:#293a30}
+.repo-card:nth-child(3n+1) .project-meta,.stack-card:nth-child(3n+2) small,.course-card:nth-child(3n+1) small,.lab-text-card:nth-child(2) .eyebrow{color:#98653a}
+.course-note{position:relative;background:#f0ead9;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(109,119,91,.08) 28px);border:1px solid #d7cbb0;border-left:5px solid #d99a5d;border-radius:3px;padding:23px 25px;box-shadow:5px 7px 0 rgba(0,0,0,.15),0 15px 30px rgba(0,0,0,.12);color:#4d594b}
+.course-note strong{color:#80552f}
+.about-copy .tag:nth-child(3n+1){background:#f0ead9;color:#344235;border-color:#d7cbb0;box-shadow:2px 3px 0 rgba(0,0,0,.12)}
+@media(max-width:600px){.repo-card:nth-child(3n+1),.stack-card:nth-child(3n+2),.course-card:nth-child(3n+1),.lab-text-card:nth-child(2){transform:none}.repo-card:nth-child(3n+1):hover,.stack-card:nth-child(3n+2):hover,.course-card:nth-child(3n+1):hover,.lab-text-card:nth-child(2):hover{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -297,7 +318,8 @@ if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   });
   const swarm=document.createElement('div');swarm.className='cursor-swarm';swarm.setAttribute('aria-hidden','true');assembly.parentElement.appendChild(swarm);
   const palette=['#f08c35','#b7d68a','#e9dfb8','#d9b66a','#91c7a2','#f1c16d','#c6d6e9','#e5a2a2'];
-  const names=['ANUP','VISION','SYSTEMS','ROBOTICS','CODE','MOTION','SCIENCE','BUILD'];
+  const names=['IDEAS','DESIGN','SYSTEMS','ROBOTICS','CODE','MOTION','SCIENCE','BUILD','LOGIC','CREATE','RESEARCH','ENGINEER'];
+  names.sort(()=>Math.random()-.5);
   const chars=[...assembly.querySelectorAll('.assembly-char')].filter((el,i)=>i%Math.max(1,Math.floor(charIndex/8))===0);
   chars.slice(0,8).forEach((ch,i)=>{
     const a=assembly.getBoundingClientRect(),b=ch.getBoundingClientRect(),p=assembly.parentElement.getBoundingClientRect();
@@ -317,17 +339,22 @@ document.querySelectorAll(revealSelector).forEach((el,i)=>{
   el.style.setProperty('--reveal-delay',((i%4)*75)+'ms');
 });
 const revealItems=document.querySelectorAll('main .reveal');
-const swarmPalette=['#e98b3d','#b8c98e','#d9b66a','#e8dfc7'];
-const swarmNames=['ANUP','IDEAS','BUILD','VISION'];
+const swarmPalette=['#e98b3d','#b8c98e','#d9b66a','#e8dfc7','#d99a78','#a9c5d5'];
+const labelPool=['IDEAS','DESIGN','BUILD','CODE','SYSTEMS','MOTION','SCIENCE','CREATE','LOGIC','RESEARCH','ROBOTICS','ENGINEER','EXPLORE','PROTOTYPE','DISCOVER','IMAGINE'];
+let previousLabelSet='';
 function addRevealSwarm(el){
   if(el.querySelector(':scope > .reveal-swarm'))return;
   const swarm=document.createElement('span');swarm.className='reveal-swarm';swarm.setAttribute('aria-hidden','true');
+  let labels;
+  do{labels=[...labelPool].sort(()=>Math.random()-.5).slice(0,4)}while(labels.join('|')===previousLabelSet);
+  previousLabelSet=labels.join('|');
+  const colors=[...swarmPalette].sort(()=>Math.random()-.5);
   for(let i=0;i<4;i++){
-    const cursor=document.createElement('i');cursor.className='reveal-cursor';cursor.dataset.name=swarmNames[i];
-    cursor.style.setProperty('--cursor-color',swarmPalette[i]);
-    cursor.style.setProperty('--sx',(i%2===0?-1:1)*(34+i*13)+'px');
-    cursor.style.setProperty('--sy',(i<2?-1:1)*(22+i*9)+'px');
-    cursor.style.setProperty('--cursor-delay',(i*75)+'ms');
+    const cursor=document.createElement('i');cursor.className='reveal-cursor';cursor.dataset.name=labels[i];
+    cursor.style.setProperty('--cursor-color',colors[i]);
+    cursor.style.setProperty('--sx',(Math.random()>.5?1:-1)*(28+Math.random()*70)+'px');
+    cursor.style.setProperty('--sy',(Math.random()>.5?1:-1)*(18+Math.random()*54)+'px');
+    cursor.style.setProperty('--cursor-delay',(Math.random()*180)+'ms');
     swarm.appendChild(cursor);
   }
   el.appendChild(swarm);
