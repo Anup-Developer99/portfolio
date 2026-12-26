@@ -180,7 +180,7 @@ if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   chars.slice(0,8).forEach((ch,i)=>{
     const a=assembly.getBoundingClientRect(),b=ch.getBoundingClientRect(),p=assembly.parentElement.getBoundingClientRect();
     const cursor=document.createElement('span');cursor.className='swarm-cursor';cursor.textContent='➤';cursor.dataset.name=names[i];
-    cursor.style.setProperty('--tx',(b.left-a.left+b.width*.45)+'px');cursor.style.setProperty('--ty',(b.top-p.top+b.height*.45)+'px');
+    cursor.style.setProperty('--tx',(b.left-p.left+b.width*.45)+'px');cursor.style.setProperty('--ty',(b.top-p.top+b.height*.45)+'px');
     cursor.style.setProperty('--sx',(Math.round((Math.random()-.5)*620))+'px');cursor.style.setProperty('--sy',(Math.round((Math.random()-.5)*340))+'px');
     cursor.style.setProperty('--delay',(0.28+i*.14)+'s');cursor.style.setProperty('--cursor-color',palette[i]);swarm.appendChild(cursor);
   });
