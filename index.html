@@ -82,7 +82,7 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:24px 5vw;colo
 .cursor-swarm{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}
 .swarm-cursor{position:absolute;left:var(--tx);top:var(--ty);font:22px/1 Arial,sans-serif;color:var(--cursor-color);text-shadow:0 2px 5px #0009;opacity:0;transform:translate(var(--sx),var(--sy)) rotate(-18deg) scale(.8);animation:cursorDock 1.12s cubic-bezier(.2,.72,.2,1) var(--delay) both}
 .swarm-cursor:after{content:attr(data-name);position:absolute;left:13px;top:13px;padding:4px 7px;border-radius:4px;background:var(--cursor-color);color:#172318;font:700 9px var(--sans);white-space:nowrap;letter-spacing:0;box-shadow:0 2px 9px #0004}
-@keyframes cursorDock{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(-18deg) scale(.8)}18%{opacity:1}72%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(7px,9px) scale(.92)}}
+@keyframes cursorDock{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle-start,-18deg)) scale(.72)}18%{opacity:1}46%{transform:translate(calc(var(--sx)*.3),calc(var(--sy)*.3)) rotate(var(--angle-mid,15deg)) scale(1.08)}74%{opacity:1;transform:translate(0,0) rotate(var(--angle-dock,0deg)) scale(1)}100%{opacity:0;transform:translate(var(--drift-x,7px),var(--drift-y,9px)) rotate(var(--angle-end,20deg)) scale(.9)}}
 @media(max-width:900px){.hero-meta{margin-top:32px;max-width:460px}}
 @media(max-width:600px){.assembly-line{white-space:normal}.hero-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 8px}.hero-meta span{font-size:8px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.assembly-char{opacity:1;transform:none;filter:none;animation:none}.swarm-cursor{display:none}}
@@ -110,7 +110,7 @@ section .section-head>*{position:relative;z-index:1}
 .reveal-cursor{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;color:var(--cursor-color);font:700 19px/1 Arial,sans-serif;text-shadow:0 2px 5px #0009;transform:translate(var(--sx),var(--sy)) rotate(-22deg) scale(.7);animation:revealCursorJoin .82s cubic-bezier(.16,.78,.22,1) var(--cursor-delay) both}
 .reveal-cursor:before{content:"➤"}
 .reveal-cursor:after{content:attr(data-name);position:absolute;left:12px;top:12px;padding:4px 7px;background:var(--cursor-color);color:#26352a;border:1px solid #ffffff70;border-radius:2px;box-shadow:2px 3px 0 #0002;font:700 8px var(--mono);letter-spacing:.08em;white-space:nowrap}
-@keyframes revealCursorJoin{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(-22deg) scale(.7)}20%{opacity:1}75%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(5px,7px) scale(.9)}}
+@keyframes revealCursorJoin{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--angle-start,-22deg)) scale(.62)}18%{opacity:1}48%{transform:translate(calc(var(--sx)*.32),calc(var(--sy)*.32)) rotate(var(--angle-mid,12deg)) scale(1.08)}76%{opacity:1;transform:translate(0,0) rotate(var(--angle-dock,0deg)) scale(1)}100%{opacity:0;transform:translate(var(--drift-x,7px),var(--drift-y,9px)) rotate(var(--angle-end,18deg)) scale(.88)}}
 /* More warm paper: alternating pinned note cards and cream editorial panels. */
 .repo-card:nth-child(3n+1),.stack-card:nth-child(3n+2),.course-card:nth-child(3n+1),.lab-text-card:nth-child(2){background:#eee8d7;color:#26372c;border-color:#d2c8ae;box-shadow:5px 7px 0 rgba(0,0,0,.16),0 12px 28px rgba(0,0,0,.12)}
 .repo-card:nth-child(3n+1) p,.stack-card:nth-child(3n+2) span,.course-card:nth-child(3n+1) p,.lab-text-card:nth-child(2) p{color:#53604f}
@@ -326,7 +326,9 @@ if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const cursor=document.createElement('span');cursor.className='swarm-cursor';cursor.textContent='➤';cursor.dataset.name=names[i];
     cursor.style.setProperty('--tx',(b.left-p.left+b.width*.45)+'px');cursor.style.setProperty('--ty',(b.top-p.top+b.height*.45)+'px');
     cursor.style.setProperty('--sx',(Math.round((Math.random()-.5)*620))+'px');cursor.style.setProperty('--sy',(Math.round((Math.random()-.5)*340))+'px');
-    cursor.style.setProperty('--delay',(0.28+i*.14)+'s');cursor.style.setProperty('--cursor-color',palette[i]);swarm.appendChild(cursor);
+    cursor.style.setProperty('--angle-start',(Math.round(Math.random()*300-150))+'deg');cursor.style.setProperty('--angle-mid',(Math.round(Math.random()*100-50))+'deg');cursor.style.setProperty('--angle-dock',(Math.round(Math.random()*34-17))+'deg');cursor.style.setProperty('--angle-end',(Math.round(Math.random()*160-80))+'deg');
+    cursor.style.setProperty('--drift-x',(Math.round(Math.random()*28-14))+'px');cursor.style.setProperty('--drift-y',(Math.round(Math.random()*28-14))+'px');
+    cursor.style.setProperty('--delay',(Math.random()*.75+i*.07)+'s');cursor.style.setProperty('--cursor-color',palette[i]);swarm.appendChild(cursor);
   });
   setTimeout(()=>swarm.remove(),3600);
 }
@@ -352,9 +354,15 @@ function addRevealSwarm(el){
   for(let i=0;i<4;i++){
     const cursor=document.createElement('i');cursor.className='reveal-cursor';cursor.dataset.name=labels[i];
     cursor.style.setProperty('--cursor-color',colors[i]);
-    cursor.style.setProperty('--sx',(Math.random()>.5?1:-1)*(28+Math.random()*70)+'px');
-    cursor.style.setProperty('--sy',(Math.random()>.5?1:-1)*(18+Math.random()*54)+'px');
-    cursor.style.setProperty('--cursor-delay',(Math.random()*180)+'ms');
+    cursor.style.setProperty('--sx',(Math.random()>.5?1:-1)*(28+Math.random()*90)+'px');
+    cursor.style.setProperty('--sy',(Math.random()>.5?1:-1)*(18+Math.random()*70)+'px');
+    cursor.style.setProperty('--angle-start',(Math.round(Math.random()*320-160))+'deg');
+    cursor.style.setProperty('--angle-mid',(Math.round(Math.random()*120-60))+'deg');
+    cursor.style.setProperty('--angle-dock',(Math.round(Math.random()*40-20))+'deg');
+    cursor.style.setProperty('--angle-end',(Math.round(Math.random()*180-90))+'deg');
+    cursor.style.setProperty('--drift-x',(Math.round(Math.random()*34-17))+'px');
+    cursor.style.setProperty('--drift-y',(Math.round(Math.random()*34-17))+'px');
+    cursor.style.setProperty('--cursor-delay',(Math.random()*260)+'ms');
     swarm.appendChild(cursor);
   }
   el.appendChild(swarm);
