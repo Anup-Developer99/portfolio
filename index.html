@@ -357,6 +357,19 @@ a:focus-visible,button:focus-visible{outline-color:#f0b77e}
  .project:hover,.repo-card:hover,.course-card:hover,.lab-text-card:hover,.stack-card:hover{transform:translateY(-4px)}
 }
 @media(prefers-reduced-motion:reduce){.project,.repo-card,.course-card,.lab-text-card,.stack-card{transition:none}}
+
+/* Center the hero discipline labels and the four focus-content panels. */
+.hero-meta{width:min(100%,520px);margin-left:auto;margin-right:auto;justify-items:center;text-align:center}
+.focus-strip{width:min(1160px,90vw);margin-left:auto;margin-right:auto}
+.focus-item{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.focus-item small,.focus-item b,.focus-item span{width:100%;text-align:center}
+.focus-item span{max-width:250px;margin-left:auto;margin-right:auto}
+@media(max-width:600px){
+ .focus-strip{width:88vw}
+ .focus-item{padding:18px 12px}
+ .focus-item b{font-size:16px}
+ .focus-item span{font-size:10px}
+}
 </style>
 <script type="application/ld+json">\n{"@context":"https://schema.org","@type":"WebSite","name":"CYBERBIOTICS.IN","url":"https://cyberbiotics.pages.dev/","description":"Portfolio of Anup Developer covering software engineering, robotics, artificial intelligence and computer vision.","inLanguage":"en-IN","publisher":{"@type":"Person","name":"Anup Yadav","url":"https://cyberbiotics.pages.dev/"}}\n</script>\n</head>
 <body>
