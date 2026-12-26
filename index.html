@@ -274,6 +274,11 @@ header,header.scrolled{background:rgba(9,23,16,.91);backdrop-filter:blur(20px)}
  .reveal-cursor,.swarm-cursor{display:none!important}
 }
 
+
+/* Preserve each component's native layout while its text is staged. */
+.content-line{display:revert}
+.project-meta,.repo-foot,.tags{display:flex}
+.project-link{display:inline-flex}
 </style>
 </head>
 <body>
