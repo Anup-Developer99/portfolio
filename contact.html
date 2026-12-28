@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible{outline-color:#f0b77e}
 <div id="progress" aria-hidden="true"></div>
 <header id="header">
 <a class="brand" href="#home" aria-label="Cyberbiotics home"><img src="/assets/cyberbiotics-logo.svg" alt="CYBERBIOTICS.IN — Innovate, Build, Explore"></a>
-<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="lab.html">Lab</a><a href="contact.html">Contact</a></nav>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html">Work</a><a href="lab.html">Lab</a><a href="contact.html" aria-current="page">Contact</a></nav>
 <a class="header-cta" href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU</button>
 </header>
@@ -497,6 +497,7 @@ if('IntersectionObserver'in window){
 })();
 (async()=>{
 const grid=document.getElementById('repo-grid'),status=document.getElementById('repo-status');
+if(!grid||!status)return;
 try{
 const response=await fetch('https://api.github.com/users/Anup-Developer99/repos?sort=updated&per_page=50',{headers:{Accept:'application/vnd.github+json'}});
 if(!response.ok)throw new Error('GitHub API unavailable');
