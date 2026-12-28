@@ -375,6 +375,17 @@ a:focus-visible,button:focus-visible{outline-color:#f0b77e}
 .nav a[aria-current="page"]{color:var(--green);position:relative}.nav a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:var(--gold)}
 .project p,.repo-card p,.course-card p,.lab-text-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .page-intro{padding:142px 0 28px}.page-intro h1{font:700 clamp(48px,7vw,82px)/.95 var(--display);letter-spacing:-.06em;margin:18px 0}.page-intro p{max-width:540px;color:var(--muted);font-size:13px;line-height:1.7}
+
+/* High-visibility animated navigation */
+.nav{gap:clamp(10px,1.6vw,22px)}
+.nav a{position:relative;padding:10px 13px;border:1px solid transparent;border-radius:999px;color:#e8eadc;font-weight:700;letter-spacing:.035em;transition:color .25s,background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.nav a:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(115deg,#e78a35,#f4d18a,#6ed5a0,#e78a35);background-size:260% 100%;opacity:0;z-index:-1;transition:opacity .25s;animation:navGlow 4s linear infinite}
+.nav a:hover,.nav a:focus-visible,.nav a[aria-current="page"]{color:#fff4df;background:linear-gradient(120deg,#a9571f55,#d98b3c33);border-color:#e7a15b99;box-shadow:0 0 0 1px #e78a3522,0 0 22px #e78a3533;transform:translateY(-1px)}
+.nav a:hover:before,.nav a:focus-visible:before,.nav a[aria-current="page"]:before{opacity:1}
+.nav a[aria-current="page"]:after{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,#e78a35,#f7d99b);box-shadow:0 0 10px #e78a35;animation:navLine .35s ease-out both}
+@keyframes navGlow{to{background-position:260% 0}}
+@keyframes navLine{from{transform:scaleX(.2);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@media(max-width:900px){.nav a{width:fit-content;padding:10px 15px}.nav a[aria-current="page"]{background:#a9571f55}}
 </style>
 <script type="application/ld+json">\n{"@context":"https://schema.org","@type":"WebSite","name":"CYBERBIOTICS.IN","url":"https://cyberbiotics.pages.dev/","description":"Portfolio of Anup Developer covering software engineering, robotics, artificial intelligence and computer vision.","inLanguage":"en-IN","publisher":{"@type":"Person","name":"Anup Yadav","url":"https://cyberbiotics.pages.dev/"}}\n</script>\n</head>
 <body>
@@ -382,7 +393,7 @@ a:focus-visible,button:focus-visible{outline-color:#f0b77e}
 <div id="progress" aria-hidden="true"></div>
 <header id="header">
 <a class="brand" href="#home" aria-label="Cyberbiotics home"><img src="/assets/cyberbiotics-logo.svg" alt="CYBERBIOTICS.IN — Innovate, Build, Explore"></a>
-<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="work.html" aria-current="page">Work</a><a href="lab.html">Lab</a><a href="contact.html">Contact</a></nav>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#projects">Work</a><a href="lab.html">Lab</a><a href="index.html#contact">Contact</a></nav>
 <a class="header-cta" href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
 <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU</button>
 </header>
@@ -413,6 +424,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 topButton.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+if(location.pathname.endsWith('index.html')||location.pathname==='/'){const tracked=[...document.querySelectorAll('#home,#about,#projects,#contact')];if('IntersectionObserver'in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-current'));const link=nav.querySelector('a[href="#'+e.target.id+'"]');if(link)link.setAttribute('aria-current','page')}}),{rootMargin:'-28% 0px -62% 0px'});tracked.forEach(s=>navObserver.observe(s));}}
 document.getElementById('year').textContent=new Date().getFullYear();
 const assembly=document.querySelector('.assembly-title');
 if(assembly&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
