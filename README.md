@@ -114,3 +114,7 @@ HTML5 · CSS3 · Vanilla JavaScript · GitHub REST API · Cloudflare Pages
 ---
 
 © Cyberbiotics.in · Anup Developer
+
+## Beginner-friendly code documentation
+
+Want to customize the website? Start with **[CODE-GUIDE.md](./CODE-GUIDE.md)**. It explains the project files, theme colors, text and image changes, CSS, JavaScript interactions, accessibility and safe editing steps in beginner-friendly language.
