@@ -1,0 +1,26 @@
+# Cyberbiotics
+
+> Cyberbiotics is the personal developer portfolio of Anup Yadav (Anup Programmer), featuring software development, artificial intelligence, robotics, computer vision, programming experiments, and science projects.
+
+The site presents the developer's background, selected projects, technical interests, open-source work, and contact links. It is a portfolio and information site; it does not currently publish public MCP servers, A2A agents, or other callable agent tools.
+
+## Main pages
+
+- [Homepage](https://cyberbiotics.pages.dev/): Overview, profile, interests, selected projects, and contact information.
+- [XML sitemap](https://cyberbiotics.pages.dev/sitemap.xml): Published page URLs.
+- [Robots.txt](https://cyberbiotics.pages.dev/robots.txt): Crawling and sitemap guidance.
+
+## Projects and code
+
+- [GitHub profile](https://github.com/Anup-Developer99): Public repositories and development work.
+- [Repo Connect](https://github.com/Anup-Developer99/Repo-Connect): Android and Windows connectivity project.
+- [SkyDive Awesome](https://github.com/Anup-Developer99/SkyDive-Awesome): Curated resources for computer-use agents and AI tools.
+- [CosmoCraft](https://thecosmocraft.netlify.app/): Space-science learning project.
+
+## Topics
+
+- Software development and programming
+- Artificial intelligence and machine learning
+- Robotics and embedded systems
+- Computer vision and motion tracking
+- Physics, aerospace, and science
