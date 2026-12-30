@@ -2563,7 +2563,11 @@ if('IntersectionObserver'in window){
     setTimeout(()=>{const swarm=el.querySelector(':scope > .reveal-swarm');if(swarm)swarm.remove();el.classList.remove('assembling')},1450);
     observer.unobserve(el);
   }),{threshold:.08,rootMargin:'0px 0px -55px 0px'});
+  /* Only hide reveal elements after the observer is ready. */
+  document.documentElement.classList.add('js-reveal-ready');
   revealItems.forEach(el=>observer.observe(el));
+  /* Any element missed by the observer is made visible automatically. */
+  setTimeout(()=>document.querySelectorAll('main .reveal:not(.visible)').forEach(el=>el.classList.add('visible')),3200);
 }else revealItems.forEach(el=>el.classList.add('visible'));
 
 })();
