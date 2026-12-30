@@ -2384,6 +2384,18 @@ a:focus-visible,button:focus-visible {
     padding:14px
   }
 }
+
+/* FAIL-SAFE CONTENT: keep the page readable even if an animation script fails. */
+.reveal{opacity:1;transform:none;filter:none}
+.content-line{opacity:1;clip-path:none;transform:none;filter:none}
+html.js-reveal-ready .reveal:not(.visible){opacity:0;transform:translateY(26px);filter:blur(2px)}
+html.js-reveal-ready .reveal:not(.visible) .content-line{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(12px);filter:blur(2px)}
+html.js-reveal-ready .reveal.visible{opacity:1;transform:none;filter:none}
+html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+ html.js-reveal-ready .reveal:not(.visible),html.js-reveal-ready .reveal:not(.visible) .content-line{opacity:1!important;clip-path:none!important;transform:none!important;filter:none!important}
+}
+
 </style>
 
   <!-- END PAGE SETTINGS -->
@@ -2556,22 +2568,33 @@ if('IntersectionObserver'in window){
 
 })();
 
-// LIVE GITHUB DATA: load and display the latest public repositories.
+// LIVE GITHUB DATA: load current public repositories, with reliable offline links.
 (async()=>{
 const grid=document.getElementById('repo-grid'),status=document.getElementById('repo-status');
 if(!grid||!status)return;
+const showFallback=()=>{
+ status.textContent='PINNED PROJECTS · LIVE DATA TEMPORARILY UNAVAILABLE';
+ const pinned=[
+  ['Repo Connect','Android and Windows connectivity project.','https://github.com/Anup-Developer99/Repo-Connect'],
+  ['ChatMe','A messaging application project.','https://github.com/Anup-Developer99/ChatMe'],
+  ['Acode','Editor data integrity and crash-recovery contribution work.','https://github.com/Anup-Developer99/Acode'],
+  ['Portfolio','Source code for this developer portfolio.','https://github.com/Anup-Developer99/portfolio']
+ ];
+ grid.innerHTML=pinned.map(([name,description,url])=>'<article class="repo-card"><div class="project-meta"><span>PINNED PROJECT</span><span>GITHUB</span></div><h3>'+name+'</h3><p>'+description+'</p><div class="repo-foot"><span>PUBLIC PROJECT LINK</span></div><a href="'+url+'" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY ↗</a></article>').join('');
+};
 try{
-const response=await fetch('https://api.github.com/users/Anup-Developer99/repos?sort=updated&per_page=50',{headers:{Accept:'application/vnd.github+json'}});
-if(!response.ok)throw new Error('GitHub API unavailable');
-const repos=await response.json();
-const visible=repos.filter(r=>!r.fork&&!r.archived).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,6);
-status.textContent='LIVE · '+visible.length+' PUBLIC REPOSITORIES';
-if(!visible.length){grid.innerHTML='<div class="repo-empty">No public repositories found yet. <a href="https://github.com/Anup-Developer99?tab=repositories">Browse GitHub ↗</a></div>';return}
-// Escape API text before adding it to HTML to prevent markup injection.
-const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-grid.innerHTML=visible.map(repo=>'<article class="repo-card"><div class="project-meta"><span>'+safe((repo.language||'OPEN SOURCE').toUpperCase())+'</span><span>★ '+Number(repo.stargazers_count||0)+'</span></div><h3>'+safe(repo.name)+'</h3><p>'+safe(repo.description||'A public software project by Anup Developer.')+'</p><div class="repo-foot"><span>⑂ '+Number(repo.forks_count||0)+' forks</span><span>Updated '+new Date(repo.updated_at).toLocaleDateString(undefined,{month:'short',year:'numeric'})+'</span></div><a href="'+safe(repo.html_url)+'" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY ↗</a></article>').join('');
-}// Show a fallback message if GitHub is unavailable or rate-limited.
-}catch(error){status.textContent='GITHUB DATA UNAVAILABLE';grid.innerHTML='<div class="repo-empty">Live repository data could not load right now. <a href="https://github.com/Anup-Developer99?tab=repositories" style="color:var(--green)">Browse repositories on GitHub ↗</a></div>'}
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),8000);
+ const response=await fetch('https://api.github.com/users/Anup-Developer99/repos?sort=updated&per_page=50',{headers:{Accept:'application/vnd.github+json'},signal:controller.signal});
+ clearTimeout(timeout);
+ if(!response.ok)throw new Error('GitHub API unavailable');
+ const repos=await response.json();
+ const visible=repos.filter(r=>!r.fork&&!r.archived).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,6);
+ if(!visible.length){showFallback();return}
+ status.textContent='LIVE · '+visible.length+' PUBLIC REPOSITORIES';
+ const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ grid.innerHTML=visible.map(repo=>'<article class="repo-card"><div class="project-meta"><span>'+safe((repo.language||'OPEN SOURCE').toUpperCase())+'</span><span>★ '+Number(repo.stargazers_count||0)+'</span></div><h3>'+safe(repo.name)+'</h3><p>'+safe(repo.description||'A public software project by Anup Developer.')+'</p><div class="repo-foot"><span>⑂ '+Number(repo.forks_count||0)+' forks</span><span>Updated '+new Date(repo.updated_at).toLocaleDateString(undefined,{month:'short',year:'numeric'})+'</span></div><a href="'+safe(repo.html_url)+'" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY ↗</a></article>').join('');
+}catch(error){showFallback()}
 })();
 </script>
 </body>
