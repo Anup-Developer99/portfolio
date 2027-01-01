@@ -2501,6 +2501,16 @@ html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);
   .m-section,.m-hero{scroll-margin-top:82px}
   @media(max-width:370px){.m-nav a{font-size:7px}.m-nav a span{font-size:17px}}
 
+
+  /* Mobile cursor swarm: visible pointer-arrival choreography for the separate mobile edition. */
+  .mobile-edition .m-hero,.mobile-edition .m-section-head,.mobile-edition .m-project,.mobile-edition .m-lab-item{position:relative;isolation:isolate}
+  .mobile-edition .m-cursor-layer{position:absolute;inset:0;z-index:12;overflow:visible;pointer-events:none}
+  .mobile-edition .m-cursor{position:absolute;left:var(--cx);top:var(--cy);display:block;opacity:0;color:var(--cc);font:700 17px/1 Arial,sans-serif;text-shadow:0 2px 5px rgba(0,0,0,.65);transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55);animation:mCursorArrive 1.65s cubic-bezier(.16,.78,.22,1) var(--cd,0ms) both;will-change:transform,opacity}
+  .mobile-edition .m-cursor:after{content:attr(data-label);position:absolute;left:12px;top:11px;padding:3px 5px;border:1px solid rgba(255,255,255,.28);border-radius:3px;background:var(--cc);color:#142319;font:700 7px/1.2 "DM Mono",monospace;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.24)}
+  @keyframes mCursorArrive{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55)}18%{opacity:1}52%{opacity:1;transform:translate(calc(var(--sx)*.28),calc(var(--sy)*.28)) rotate(12deg) scale(1.08)}78%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--ex,8px),var(--ey,-8px)) rotate(16deg) scale(.82)}}
+  .mobile-edition .m-title span{position:relative}
+  @media(prefers-reduced-motion:reduce){.mobile-edition .m-cursor-layer,.mobile-edition .m-cursor{display:none!important;animation:none!important}}
+
   /* Robust mobile dock: indicator is a real element, not a negative z-index pseudo-element. */
   .mobile-edition .m-nav{position:fixed;isolation:isolate;overflow:hidden;left:0;right:0;bottom:0;z-index:100;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0;min-height:72px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(18,39,27,.98),rgba(6,16,11,.99));border-top:1px solid rgba(229,190,127,.32);box-shadow:0 -10px 34px rgba(0,0,0,.38);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
   .mobile-edition .m-nav-indicator{position:absolute;z-index:0;top:7px;bottom:calc(7px + env(safe-area-inset-bottom));left:7px;width:calc((100% - 14px)/5);border:1px solid rgba(229,190,127,.34);border-radius:12px;background:linear-gradient(145deg,rgba(225,180,112,.2),rgba(105,157,111,.12));box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 22px rgba(222,176,109,.1);transform:translateX(0);transition:transform .42s cubic-bezier(.22,.8,.2,1);pointer-events:none}
@@ -2770,6 +2780,56 @@ try{
 </div>
 <script>
 (()=>{const y=document.getElementById('m-year');if(y)y.textContent=new Date().getFullYear();})();
+
+/* Run the cursor choreography on the mobile-only DOM, independently of desktop reveal code. */
+(()=> {
+  const root=document.querySelector('.mobile-edition');
+  if(!root||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const palette=['#e7a15b','#b9c99a','#d9bd7a','#e8dfc7','#d99a78','#a9c5d5'];
+  const labels=['IDEAS','CODE','SCIENCE','BUILD','SYSTEMS','DESIGN','VISION','ROBOTICS'];
+  const makeLayer=(el,count)=>{
+    if(!el||el.querySelector(':scope > .m-cursor-layer'))return;
+    const layer=document.createElement('span');
+    layer.className='m-cursor-layer';
+    layer.setAttribute('aria-hidden','true');
+    for(let i=0;i<count;i++){
+      const cursor=document.createElement('i');
+      cursor.className='m-cursor';
+      cursor.textContent='➤';
+      cursor.dataset.label=labels[(Math.floor(Math.random()*labels.length))];
+      cursor.style.setProperty('--cc',palette[Math.floor(Math.random()*palette.length)]);
+      cursor.style.setProperty('--cx',(12+Math.random()*76)+'%');
+      cursor.style.setProperty('--cy',(18+Math.random()*62)+'%');
+      cursor.style.setProperty('--sx',(Math.random()>.5?1:-1)*(55+Math.random()*125)+'px');
+      cursor.style.setProperty('--sy',(Math.random()>.5?1:-1)*(35+Math.random()*95)+'px');
+      cursor.style.setProperty('--ex',(Math.random()*24-12)+'px');
+      cursor.style.setProperty('--ey',(Math.random()*24-12)+'px');
+      cursor.style.setProperty('--cr',(Math.random()*100-50)+'deg');
+      cursor.style.setProperty('--cd',(i*115+Math.random()*100)+'ms');
+      layer.appendChild(cursor);
+    }
+    el.appendChild(layer);
+    window.setTimeout(()=>layer.remove(),2500);
+  };
+  const hero=root.querySelector('.m-hero');
+  if(hero)makeLayer(hero,5);
+  const animated=root.querySelectorAll('.m-section-head,.m-project,.m-lab-item,.m-focus-card,.m-about,.m-contact');
+  if(!('IntersectionObserver' in window)){
+    animated.forEach(el=>makeLayer(el,2));
+    return;
+  }
+  const seen=new WeakSet();
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting||seen.has(entry.target))return;
+      seen.add(entry.target);
+      const el=entry.target;
+      makeLayer(el,el.matches('.m-section-head')?3:2);
+      observer.unobserve(el);
+    });
+  },{threshold:.18,rootMargin:'0px 0px -35px 0px'});
+  animated.forEach(el=>observer.observe(el));
+})();
 
 
 (()=> {
