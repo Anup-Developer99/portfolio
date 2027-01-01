@@ -2484,6 +2484,23 @@ html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);
   @media(max-width:370px){#m-work .m-projects{grid-template-columns:1fr}#m-work .m-project{min-height:0}}
   @media(prefers-reduced-motion:reduce){#m-work .m-project{transition:none}}
   @media(prefers-reduced-motion:reduce){.m-reveal{animation:none}}
+
+  /* Mobile navigation: premium glass dock with a travelling active indicator. */
+  .m-nav{--nav-index:0;isolation:isolate;overflow:hidden;min-height:70px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(16,35,25,.97),rgba(6,16,11,.985));border-top:1px solid rgba(232,190,125,.24);box-shadow:0 -12px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+  .m-nav:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:20%;height:2px;background:linear-gradient(90deg,transparent,#e8bd7b 28%,#b5d9a8 72%,transparent);box-shadow:0 0 14px rgba(232,189,123,.7);transform:translateX(calc(var(--nav-index)*100%));transition:transform .48s cubic-bezier(.2,.85,.2,1)}
+  .m-nav:after{content:"";position:absolute;z-index:-1;left:7px;right:7px;top:7px;bottom:calc(7px + env(safe-area-inset-bottom));border-radius:13px;background:linear-gradient(90deg,rgba(232,189,123,.025),rgba(174,211,166,.035));pointer-events:none}
+  .m-nav a{position:relative;isolation:isolate;min-width:0;min-height:48px;justify-content:center;gap:4px;padding:5px 1px;border-radius:11px;color:#89998d;font:500 8px "DM Mono",monospace;letter-spacing:.035em;transition:color .28s ease,transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease}
+  .m-nav a:before{content:"";position:absolute;z-index:-1;inset:1px 3px;border-radius:10px;background:linear-gradient(145deg,rgba(231,190,128,.13),rgba(140,190,145,.075));border:1px solid rgba(232,190,125,.13);opacity:0;transform:scale(.82);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+  .m-nav a span{display:grid;place-items:center;width:25px;height:23px;font-size:18px;line-height:1;color:#a9b8a9;transform:translateY(0) scale(1);transition:color .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+  .m-nav a[aria-current="location"]{color:#f1d29b;text-shadow:0 0 14px rgba(232,190,125,.2)}
+  .m-nav a[aria-current="location"]:before{opacity:1;transform:scale(1)}
+  .m-nav a[aria-current="location"] span{color:#f0c783;transform:translateY(-2px) scale(1.13);filter:drop-shadow(0 0 7px rgba(232,190,125,.42))}
+  .m-nav a[aria-current="location"]:after{content:"";position:absolute;bottom:1px;width:3px;height:3px;border-radius:50%;background:#b9d9a8;box-shadow:0 0 8px 2px rgba(185,217,168,.55)}
+  .m-nav a:active{transform:scale(.92)}
+  .m-nav a:focus-visible{outline:2px solid #e8bd7b;outline-offset:1px;color:#f5d9a8}
+  .m-section,.m-hero{scroll-margin-top:82px}
+  @media(max-width:370px){.m-nav a{font-size:7px}.m-nav a span{font-size:17px}}
+  @media(prefers-reduced-motion:reduce){.m-nav:before,.m-nav a,.m-nav a:before,.m-nav a span{transition:none;animation:none}}
 }
 
 </style>
@@ -2740,6 +2757,41 @@ try{
 </div>
 <script>
 (()=>{const y=document.getElementById('m-year');if(y)y.textContent=new Date().getFullYear();})();
+
+(()=> {
+  const nav=document.querySelector('.mobile-edition .m-nav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const targets=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  const setActive=(id)=>{
+    const index=links.findIndex(link=>link.getAttribute('href')==='#'+id);
+    if(index<0)return;
+    nav.style.setProperty('--nav-index',index);
+    links.forEach(link=>{
+      const active=link.getAttribute('href')==='#'+id;
+      if(active)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  links.forEach(link=>link.addEventListener('click',()=>setActive(link.getAttribute('href').slice(1))));
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(visible)setActive(visible.target.id);
+    },{rootMargin:'-24% 0px -56% 0px',threshold:[0,.12,.25,.4,.6]});
+    targets.forEach(target=>observer.observe(target));
+  }else{
+    const update=()=>{
+      const marker=window.scrollY+window.innerHeight*.38;
+      let current=targets[0];
+      targets.forEach(target=>{if(target.getBoundingClientRect().top+window.scrollY<=marker)current=target;});
+      if(current)setActive(current.id);
+    };
+    window.addEventListener('scroll',update,{passive:true});update();
+  }
+  const initial=location.hash.slice(1);
+  setActive(targets.some(target=>target.id===initial)?initial:'m-home');
+})();
 </script>
 
 </body>
