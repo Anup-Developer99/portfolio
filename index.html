@@ -2396,6 +2396,74 @@ html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);
  html.js-reveal-ready .reveal:not(.visible),html.js-reveal-ready .reveal:not(.visible) .content-line{opacity:1!important;clip-path:none!important;transform:none!important;filter:none!important}
 }
 
+
+/* MOBILE EDITION — independent layout; desktop remains untouched. */
+.mobile-edition{display:none}
+@media(max-width:600px){
+  body{background:#0b1913}
+  body>header,body>main,body>footer,#progress,#to-top{display:none!important}
+  .mobile-edition{display:block;min-height:100svh;padding-bottom:86px;color:#f2f0e5;background:
+    radial-gradient(ellipse at 90% 0%,rgba(206,145,75,.12),transparent 34%),
+    linear-gradient(180deg,#0d2118 0%,#09150f 100%);font-family:"DM Sans",sans-serif}
+  .m-top{height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(235,231,204,.12);position:sticky;top:0;z-index:30;background:rgba(9,21,15,.9);backdrop-filter:blur(18px)}
+  .m-logo{width:156px;max-height:42px;object-fit:contain;object-position:left}
+  .m-status{font:9px "DM Mono",monospace;color:#d8b878;letter-spacing:.12em}
+  .m-wrap{width:auto;margin:0 20px}
+  .m-hero{padding:46px 0 34px}
+  .m-kicker{font:9px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#dca45f;display:flex;align-items:center;gap:8px}
+  .m-kicker:before{content:"";width:18px;height:1px;background:#dca45f}
+  .m-title{font:600 clamp(53px,15vw,76px)/.88 "Cormorant Garamond",Georgia,serif;letter-spacing:-.065em;margin:20px 0 17px}
+  .m-title span{display:block;color:#dfa45e}
+  .m-intro{font-size:13px;line-height:1.85;color:#c2cbbf;margin:0;max-width:440px}
+  .m-hero-photo{margin-top:27px;position:relative;border-radius:15px;overflow:hidden;border:1px solid rgba(224,173,104,.42);background:#17291e}
+  .m-hero-photo img{display:block;width:100%;height:310px;object-fit:cover;object-position:center 26%}
+  .m-photo-caption{position:absolute;bottom:0;left:0;right:0;padding:38px 16px 15px;background:linear-gradient(transparent,rgba(4,14,9,.9));font:9px "DM Mono",monospace;letter-spacing:.12em;color:#f0d4a4}
+  .m-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .m-btn{min-height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:11px;font-weight:700}
+  .m-btn.primary{background:#dfa15b;color:#172016}
+  .m-btn.secondary{border:1px solid rgba(236,228,205,.24);color:#f1eddf}
+  .m-section{padding:34px 0;border-top:1px solid rgba(235,231,204,.12)}
+  .m-section-head{margin-bottom:19px}
+  .m-section-head small{font:9px "DM Mono",monospace;color:#dca45f;letter-spacing:.15em;text-transform:uppercase}
+  .m-section-head h2{font:600 37px/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em;margin:9px 0 0}
+  .m-section-head p{font-size:12px;line-height:1.7;color:#aebcaf;margin:9px 0 0}
+  .m-focus{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .m-focus-card{padding:15px 13px;border:1px solid rgba(235,231,204,.14);border-radius:11px;background:linear-gradient(145deg,rgba(30,66,46,.72),rgba(14,35,24,.72));min-height:125px}
+  .m-focus-card small{font:8px "DM Mono",monospace;color:#dca45f;letter-spacing:.1em}
+  .m-focus-card h3{font:600 20px "Cormorant Garamond",Georgia,serif;margin:12px 0 5px}
+  .m-focus-card p{font-size:10px;line-height:1.6;color:#b7c4b7;margin:0}
+  .m-about{padding:17px;border-radius:13px;background:#122a1d;border:1px solid rgba(235,231,204,.14)}
+  .m-about p{font-size:12px;line-height:1.85;color:#c2cbbf;margin:0}
+  .m-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+  .m-tag{font:9px "DM Mono",monospace;color:#e5c58e;border:1px solid rgba(220,164,95,.27);padding:7px 9px;border-radius:30px}
+  .m-projects{display:grid;gap:12px}
+  .m-project{overflow:hidden;border:1px solid rgba(235,231,204,.14);border-radius:13px;background:#12291d}
+  .m-project img{width:100%;height:155px;object-fit:cover;display:block}
+  .m-project-body{padding:15px}
+  .m-project-top{display:flex;justify-content:space-between;gap:10px;font:8px "DM Mono",monospace;letter-spacing:.1em;color:#dca45f}
+  .m-project h3{font:600 25px "Cormorant Garamond",Georgia,serif;margin:10px 0 5px}
+  .m-project p{font-size:11px;line-height:1.7;color:#bac6ba;margin:0}
+  .m-project a{display:inline-block;margin-top:12px;font:9px "DM Mono",monospace;letter-spacing:.08em;color:#e8bd7c}
+  .m-lab-list{display:grid;gap:9px}
+  .m-lab-item{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid rgba(235,231,204,.13);border-radius:10px;background:rgba(20,46,31,.75)}
+  .m-lab-icon{width:36px;height:36px;flex:0 0 36px;border-radius:9px;display:grid;place-items:center;background:rgba(220,164,95,.13);color:#e4b878;font:16px "DM Mono",monospace}
+  .m-lab-item strong{display:block;font:600 17px "Cormorant Garamond",Georgia,serif}
+  .m-lab-item span{display:block;color:#aebcaf;font-size:10px;margin-top:3px}
+  .m-contact{padding:22px;border-radius:14px;background:linear-gradient(145deg,#d99a58,#bd7d3d);color:#172116}
+  .m-contact h2{font:600 42px/.94 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+  .m-contact p{font-size:11px;line-height:1.7;color:#392c1d}
+  .m-contact-links{display:grid;gap:8px;margin-top:17px}
+  .m-contact-links a{padding:12px;border:1px solid rgba(40,34,21,.25);border-radius:8px;font:10px "DM Mono",monospace;color:#172116;overflow-wrap:anywhere}
+  .m-footer{text-align:center;padding:25px 20px 5px;color:#849486;font:8px "DM Mono",monospace;letter-spacing:.08em;line-height:1.8}
+  .m-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:rgba(8,19,13,.94);border-top:1px solid rgba(235,231,204,.15);backdrop-filter:blur(18px)}
+  .m-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#9eae9f;font:8px "DM Mono",monospace}
+  .m-nav a span{font-size:16px;line-height:1.1}
+  .m-nav a:focus-visible,.m-nav a:hover{color:#e2ae6e}
+  .m-reveal{animation:mRise .65s both}
+  @keyframes mRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.m-reveal{animation:none}}
+}
+
 </style>
 
   <!-- END PAGE SETTINGS -->
@@ -2601,5 +2669,56 @@ try{
 }catch(error){showFallback()}
 })();
 </script>
+
+<!-- Independent mobile portfolio. Desktop markup above remains unchanged. -->
+<div class="mobile-edition">
+  <header class="m-top"><a href="#m-home" aria-label="Portfolio home"><img class="m-logo" src="/assets/cyberbiotics-logo.svg" alt="CYBERBIOTICS"></a><span class="m-status">PORTFOLIO · INDIA</span></header>
+  <div class="m-wrap">
+    <section class="m-hero m-reveal" id="m-home">
+      <div class="m-kicker">Independent developer · Curious by nature</div>
+      <h1 class="m-title">Programmer<span>Anup.</span></h1>
+      <p class="m-intro">I’m Anup Yadav — a student developer exploring software, AI, robotics, computer vision and the science behind technology. I learn by building, testing and experimenting.</p>
+      <div class="m-hero-photo"><img src="/assets/anup-portrait.webp" alt="Anup Yadav — Programmer Anup"><div class="m-photo-caption">IDEAS INTO INTELLIGENCE · ANUP DEVELOPER</div></div>
+      <div class="m-hero-actions"><a class="m-btn primary" href="#m-work">Explore projects ↗</a><a class="m-btn secondary" href="#m-about">About me</a></div>
+    </section>
+    <section class="m-section" id="m-focus"><div class="m-section-head"><small>01 / Areas of exploration</small><h2>What I work around.</h2></div>
+      <div class="m-focus">
+        <article class="m-focus-card"><small>01 · COMPUTING</small><h3>Software & systems</h3><p>Python, C++, Flutter and developer tools.</p></article>
+        <article class="m-focus-card"><small>02 · PERCEPTION</small><h3>AI & vision</h3><p>OpenCV, MediaPipe and motion capture.</p></article>
+        <article class="m-focus-card"><small>03 · ENGINEERING</small><h3>Robotics & devices</h3><p>Embedded systems, connectivity and automation.</p></article>
+        <article class="m-focus-card"><small>04 · SCIENCE</small><h3>Physics & space</h3><p>Space science, simulations and big questions.</p></article>
+      </div>
+    </section>
+    <section class="m-section" id="m-about"><div class="m-section-head"><small>02 / The developer</small><h2>Curiosity meets creation.</h2></div>
+      <div class="m-about"><p>I’m Anup Yadav (Programmer Anup), a student developer who learns through practical projects. This portfolio brings together my experiments in software development, computer vision, robotics, AI and physics.</p><div class="m-tags"><span class="m-tag">Python</span><span class="m-tag">C++</span><span class="m-tag">Flutter</span><span class="m-tag">OpenCV</span><span class="m-tag">MediaPipe</span><span class="m-tag">Robotics</span><span class="m-tag">AI / ML</span></div></div>
+    </section>
+    <section class="m-section" id="m-work"><div class="m-section-head"><small>03 / Selected work</small><h2>Built to explore.</h2><p>A selection of software, science and engineering experiments.</p></div>
+      <div class="m-projects">
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Space and digital technology" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>SCIENCE / WEB</span><span>01</span></div><h3>CosmoCraft</h3><p>A space-science learning concept for exploring physics and space.</p><a href="https://thecosmocraft.netlify.app/" target="_blank" rel="noopener noreferrer">EXPLORE PROJECT ↗</a></div></article>
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Software collaboration" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>SOFTWARE / CONNECTIVITY</span><span>02</span></div><h3>Repo Connect</h3><p>An Android–Windows connectivity and file-transfer project.</p><a href="https://github.com/Anup-Developer99/Repo-Connect" target="_blank" rel="noopener noreferrer">VIEW REPOSITORY ↗</a></div></article>
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Electronics and computer vision hardware" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>COMPUTER VISION / 3D</span><span>03</span></div><h3>ANUP MotionCapture</h3><p>Real-time body tracking experiments with Python, OpenCV and MediaPipe.</p><a href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">EXPLORE PROJECTS ↗</a></div></article>
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80" alt="Robotics research concept" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>DEVICES / BLUETOOTH</span><span>04</span></div><h3>ANUP OS</h3><p>Safe hardware exploration and Bluetooth communication research.</p><a href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">EXPLORE PROJECTS ↗</a></div></article>
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80" alt="Computer workstation" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>PERSONAL COMPUTING / AI</span><span>05</span></div><h3>JARVIS-X</h3><p>A local AI and voice-assistant experiment.</p><a href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">EXPLORE PROJECTS ↗</a></div></article>
+        <article class="m-project"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Hands-on electronics engineering" loading="lazy"><div class="m-project-body"><div class="m-project-top"><span>ROBOTICS / EMBEDDED</span><span>06</span></div><h3>Autonomous Robot Car</h3><p>An ESP32-based 4WD robotics experiment exploring sensors and autonomy.</p><a href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">EXPLORE PROJECTS ↗</a></div></article>
+      </div>
+    </section>
+    <section class="m-section" id="m-lab"><div class="m-section-head"><small>04 / The workshop</small><h2>Ideas under investigation.</h2><p>Experiments that connect code with the physical world.</p></div>
+      <div class="m-lab-list">
+        <div class="m-lab-item"><div class="m-lab-icon">⌘</div><div><strong>Computer vision</strong><span>Tracking, perception and real-time image processing.</span></div></div>
+        <div class="m-lab-item"><div class="m-lab-icon">◈</div><div><strong>Robotics & embedded</strong><span>Devices, sensors, control and automation.</span></div></div>
+        <div class="m-lab-item"><div class="m-lab-icon">∿</div><div><strong>Physics & aerospace</strong><span>Understanding the universe through models and code.</span></div></div>
+        <div class="m-lab-item"><div class="m-lab-icon">⌁</div><div><strong>Developer tools</strong><span>Building useful software and open-source experiments.</span></div></div>
+      </div>
+    </section>
+    <section class="m-section" id="m-contact"><div class="m-contact"><div class="m-kicker">05 / Get in touch</div><h2>Let's build<br>what's next.</h2><p>Have an idea, a project or a technical question? Find me through these channels.</p><div class="m-contact-links"><a href="mailto:anupyadav2457@gmail.com">EMAIL · anupyadav2457@gmail.com ↗</a><a href="https://www.instagram.com/Programmer_Anup/" target="_blank" rel="noopener noreferrer">INSTAGRAM · @Programmer_Anup ↗</a><a href="https://github.com/Anup-Developer99" target="_blank" rel="noopener noreferrer">GITHUB · Anup-Developer99 ↗</a></div></div>
+    </section>
+  </div>
+  <div class="m-footer">© <span id="m-year"></span> CYBERBIOTICS.IN · PROGRAMMER ANUP<br>DESIGNED FOR CURIOSITY. BUILT TO EVOLVE.</div>
+  <nav class="m-nav" aria-label="Mobile navigation"><a href="#m-home"><span>⌂</span>HOME</a><a href="#m-about"><span>◉</span>ABOUT</a><a href="#m-work"><span>▦</span>WORK</a><a href="#m-lab"><span>⌁</span>LAB</a><a href="#m-contact"><span>↗</span>CONTACT</a></nav>
+</div>
+<script>
+(()=>{const y=document.getElementById('m-year');if(y)y.textContent=new Date().getFullYear();})();
+</script>
+
 </body>
 </html>
