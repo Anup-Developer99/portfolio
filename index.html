@@ -2464,6 +2464,25 @@ html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);
   .m-nav a:focus-visible,.m-nav a:hover{color:#e2ae6e}
   .m-reveal{animation:mRise .65s both}
   @keyframes mRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  /* Mobile-only: make section 03 use the same compact two-column card language as section 01. */
+  #m-work .m-projects{grid-template-columns:1fr 1fr;gap:9px}
+  #m-work .m-project{position:relative;min-width:0;min-height:145px;padding:15px 13px;border:1px solid rgba(191,222,185,.24);border-radius:11px;background:linear-gradient(145deg,rgba(35,76,53,.94),rgba(15,39,27,.98));box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
+  #m-work .m-project:before{content:"";position:absolute;top:0;left:13px;width:27px;height:2px;background:linear-gradient(90deg,#e8b875,#9bd6a8);box-shadow:0 0 12px rgba(232,184,117,.28)}
+  #m-work .m-project img{display:none}
+  #m-work .m-project-body{padding:0}
+  #m-work .m-project-top{font-size:7px;line-height:1.5;color:#e6b879;letter-spacing:.07em}
+  #m-work .m-project h3{font-size:20px;line-height:1.05;margin:13px 0 7px;color:#f4efdf}
+  #m-work .m-project p{font-size:10px;line-height:1.6;color:#c4d2c4;margin:0}
+  #m-work .m-project a{font-size:8px;line-height:1.5;margin-top:12px;color:#a8dfb7}
+  #m-work .m-project:focus-within,#m-work .m-project:active{border-color:rgba(232,184,117,.72);box-shadow:0 10px 26px rgba(0,0,0,.25),0 0 0 1px rgba(232,184,117,.12);transform:translateY(-2px)}
+  #m-work .m-section-head small{color:#e8b875}
+  #m-work .m-section-head h2{color:#f5f0e3}
+  #m-contact .m-contact{background:radial-gradient(ellipse at 92% 4%,rgba(255,240,199,.42),transparent 42%),linear-gradient(135deg,#f0c98e 0%,#dfa568 48%,#c98a53 100%);border-color:rgba(255,239,205,.78);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 28px rgba(226,170,104,.2)}
+  #m-contact .m-contact h2{color:#19291e;text-shadow:0 1px rgba(255,255,255,.2)}
+  #m-contact .m-contact-links a{background:rgba(255,248,231,.28);border-color:rgba(63,48,29,.34)}
+  #m-contact .m-contact-links a:focus-visible{outline:2px solid #274a34;outline-offset:3px}
+  @media(max-width:370px){#m-work .m-projects{grid-template-columns:1fr}#m-work .m-project{min-height:0}}
+  @media(prefers-reduced-motion:reduce){#m-work .m-project{transition:none}}
   @media(prefers-reduced-motion:reduce){.m-reveal{animation:none}}
 }
 
