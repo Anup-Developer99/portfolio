@@ -2505,9 +2505,9 @@ html.js-reveal-ready .reveal.visible .content-line{opacity:1;clip-path:inset(0);
   /* Mobile cursor swarm: visible pointer-arrival choreography for the separate mobile edition. */
   .mobile-edition .m-hero,.mobile-edition .m-section-head,.mobile-edition .m-project,.mobile-edition .m-lab-item{position:relative;isolation:isolate}
   .mobile-edition .m-cursor-layer{position:absolute;inset:0;z-index:12;overflow:visible;pointer-events:none}
-  .mobile-edition .m-cursor{position:absolute;left:var(--cx);top:var(--cy);display:block;opacity:0;color:var(--cc);font:700 17px/1 Arial,sans-serif;text-shadow:0 2px 5px rgba(0,0,0,.65);transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55);animation:mCursorArrive 1.65s cubic-bezier(.16,.78,.22,1) var(--cd,0ms) both;will-change:transform,opacity}
-  .mobile-edition .m-cursor:after{content:attr(data-label);position:absolute;left:12px;top:11px;padding:3px 5px;border:1px solid rgba(255,255,255,.28);border-radius:3px;background:var(--cc);color:#142319;font:700 7px/1.2 "DM Mono",monospace;letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.24)}
-  @keyframes mCursorArrive{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55)}18%{opacity:1}52%{opacity:1;transform:translate(calc(var(--sx)*.28),calc(var(--sy)*.28)) rotate(12deg) scale(1.08)}78%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--ex,8px),var(--ey,-8px)) rotate(16deg) scale(.82)}}
+  .mobile-edition .m-cursor{position:absolute;left:50%;top:43%;display:block;opacity:0;color:var(--cc);font:700 17px/1 Arial,sans-serif;text-shadow:0 2px 5px rgba(0,0,0,.65);transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55);animation:mCursorCarry 1.9s cubic-bezier(.16,.78,.22,1) var(--cd,0ms) both;will-change:transform,opacity}
+  .mobile-edition .m-cargo{position:absolute;left:13px;top:10px;padding:4px 6px;border:1px solid rgba(255,255,255,.32);border-radius:3px;background:var(--cc);color:#142319;font:700 7px/1.2 "DM Mono",monospace;letter-spacing:.045em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.24);opacity:0;transform:translateY(-5px) scale(.8);animation:mCargoDrop 1.9s cubic-bezier(.16,.78,.22,1) var(--cd,0ms) both}
+  @keyframes mCursorCarry{0%{opacity:0;transform:translate(var(--sx),var(--sy)) rotate(var(--cr,-20deg)) scale(.55)}16%{opacity:1}55%{opacity:1;transform:translate(calc(var(--sx)*.22),calc(var(--sy)*.22)) rotate(8deg) scale(1.05)}72%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}84%{opacity:1;transform:translate(12px,-8px) rotate(18deg) scale(.9)}100%{opacity:0;transform:translate(24px,-16px) rotate(28deg) scale(.72)}}\n  @keyframes mCargoDrop{0%,52%{opacity:0;transform:translate(-8px,-5px) scale(.72)}70%{opacity:1;transform:translate(0,0) scale(1.08)}82%,100%{opacity:1;transform:translate(0,5px) scale(1)}}
   .mobile-edition .m-title span{position:relative}
   @media(prefers-reduced-motion:reduce){.mobile-edition .m-cursor-layer,.mobile-edition .m-cursor{display:none!important;animation:none!important}}
 
@@ -2796,10 +2796,12 @@ try{
       const cursor=document.createElement('i');
       cursor.className='m-cursor';
       cursor.textContent='➤';
-      cursor.dataset.label=labels[(Math.floor(Math.random()*labels.length))];
+      const cargo=document.createElement('span');
+      cargo.className='m-cargo';
+      const content=(el.querySelector('h1,h2,h3,strong')?.textContent||el.textContent||'IDEAS').trim().replace(/\\s+/g,' ').split(' ').slice(0,2).join(' ').toUpperCase();
+      cargo.textContent=content.length>18?content.slice(0,18):content;
+      cursor.appendChild(cargo);
       cursor.style.setProperty('--cc',palette[Math.floor(Math.random()*palette.length)]);
-      cursor.style.setProperty('--cx',(12+Math.random()*76)+'%');
-      cursor.style.setProperty('--cy',(18+Math.random()*62)+'%');
       cursor.style.setProperty('--sx',(Math.random()>.5?1:-1)*(55+Math.random()*125)+'px');
       cursor.style.setProperty('--sy',(Math.random()>.5?1:-1)*(35+Math.random()*95)+'px');
       cursor.style.setProperty('--ex',(Math.random()*24-12)+'px');
@@ -2809,7 +2811,7 @@ try{
       layer.appendChild(cursor);
     }
     el.appendChild(layer);
-    window.setTimeout(()=>layer.remove(),2500);
+    window.setTimeout(()=>layer.remove(),4300);
   };
   const hero=root.querySelector('.m-hero');
   if(hero)makeLayer(hero,5);
